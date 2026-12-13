@@ -48,7 +48,7 @@
       window.KRAFT.formatMoney(subtotal(cart)) +
       '</strong></div><a class="button button-copper button-wide" href="checkout.html">' +
       window.KRAFT.t("proceed_checkout") +
-      ' <span aria-hidden="true">↗</span></a>'
+      ' </a>'
     );
   }
   function renderCart() {
