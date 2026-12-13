@@ -92,7 +92,7 @@
       routes.cart +
       '"' +
       (cartActive ? ' aria-current="page"' : "") +
-      '><span data-i18n="cart"></span><span class="mobile-cart-count" id="mobile-cart-count">0</span><span aria-hidden="true">↗</span></a>';
+      '><span data-i18n="cart"></span><span class="mobile-cart-count" id="mobile-cart-count">0</span></a>';
     var selector = document.getElementById("language-select");
     selector.value = language;
     selector.addEventListener("change", function () {
