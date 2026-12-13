@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171811" />
+    <title>Checkout | KRAFT BURGERS & CAFE</title>
+    <link rel="icon" href="../img/kraft.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+    <script defer src="../js/translations.js"></script>
+    <script defer src="../js/main.js"></script>
+  </head>
+  <body data-page="checkout">
+    <div id="site-header"></div>
+    <main class="page-main">
+      <section class="page-hero compact">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="menu.html" data-i18n="menu">Menu</a>
+          <span aria-hidden="true">/</span>
+          <a href="cart.html" data-i18n="cart">Cart</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="checkout_label">Checkout</span>
+        </nav>
+        <p class="eyebrow" data-i18n="checkout_eyebrow">ONE LAST STEP</p>
+        <h1 data-i18n="checkout_heading">Order <em>details.</em></h1>
+      </section>
+      <section class="checkout-layout">
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <h2 data-i18n="your_details">Your details</h2>
+          <label for="customer-name" data-i18n="full_name">Full name</label
+          ><input id="customer-name" name="name" autocomplete="name" required />
+          <label for="customer-phone" data-i18n="mobile_number"
+            >Mobile number</label
+          ><input
+            id="customer-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          />
+          <label for="customer-address" data-i18n="delivery_address"
+            >Delivery address</label
+          ><textarea
+            id="customer-address"
+            name="address"
+            rows="3"
+            required
+          ></textarea>
+          <label for="customer-notes" data-i18n="delivery_notes"
+            >Additional notes
+            <span data-i18n="optional">(optional)</span></label
+          ><textarea id="customer-notes" name="notes" rows="2"></textarea>
+          <label for="whatsapp-number" data-i18n="choose_whatsapp"
+            >Choose WhatsApp number</label
+          >
+          <select id="whatsapp-number" name="whatsapp" required>
+            <option value="201222105797">01222105797</option>
+            <option value="201272137292">01272137292</option>
+          </select>
+          <p class="form-notice" data-i18n="whatsapp_notice">
+            Your order opens as a pre-filled WhatsApp message. It is not
+            submitted to a restaurant database.
+          </p>
+          <div id="checkout-error" class="form-error" role="alert" hidden></div>
+          <button
+            class="button button-copper button-wide"
+            type="submit"
+            data-i18n="review_whatsapp"
+          >
+            Review & continue to WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+        <aside id="checkout-summary" class="order-summary"></aside>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script defer src="../js/menu.js"></script>
+    <script defer src="../js/cart.js"></script>
+    <script defer src="../js/checkout.js"></script>
+  </body>
+</html>

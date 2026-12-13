@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171811" />
+    <meta
+      name="description"
+      content="Explore the KRAFT BURGERS & CAFE food menu."
+    />
+    <title>Menu | KRAFT BURGERS & CAFE</title>
+    <link rel="icon" href="../img/kraft.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+    <script defer src="../js/translations.js"></script>
+    <script defer src="../js/main.js"></script>
+  </head>
+  <body data-page="menu">
+    <div id="site-header"></div>
+    <main class="page-main">
+      <section class="page-hero">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="home">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="menu">Menu</span>
+        </nav>
+        <p class="eyebrow" data-i18n="menu_eyebrow">THE KRAFT MENU</p>
+        <h1 data-i18n="menu_heading">Find your <em>favorite.</em></h1>
+        <p data-i18n="menu_intro">
+          Burgers, chicken, grill favorites, and more. Take a look around.
+        </p>
+      </section>
+      <section class="menu-controls" aria-label="Menu controls">
+        <div class="search-wrap">
+          <label class="sr-only" for="menu-search" data-i18n="search_label"
+            >Search menu</label
+          ><span aria-hidden="true">⌕</span
+          ><input
+            id="menu-search"
+            type="search"
+            placeholder="Search the menu..."
+            data-i18n-placeholder="search_placeholder"
+          />
+        </div>
+        <nav
+          class="category-nav"
+          id="category-nav"
+          aria-label="Menu categories"
+        ></nav>
+      </section>
+      <div id="menu-content" class="menu-content" aria-live="polite"></div>
+      <div id="product-modal" class="modal-backdrop" hidden>
+        <section
+          class="product-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <button class="modal-close" type="button" aria-label="Close">
+            ×
+          </button>
+          <div id="modal-content"></div>
+        </section>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <script defer src="../js/menu.js"></script>
+    <script defer src="../js/cart.js"></script>
+    <script defer src="../js/checkout.js"></script>
+  </body>
+</html>
