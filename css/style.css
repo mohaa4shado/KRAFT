@@ -8,8 +8,33 @@
   --cream: #f5f0e6;
   --muted: #a9a69d;
   --line: rgba(245, 240, 230, 0.13);
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+
+  /* Typography */
+  --font-latin: "Chivo", sans-serif;
+  --font-arabic: "Tajawal", sans-serif;
+  /* Chivo leads so Latin/numbers use Chivo; Tajawal catches Arabic glyphs automatically. */
+  --font-base: "Chivo", "Tajawal", Arial, sans-serif;
+  --font-heading: "Chivo", "Tajawal", Arial, sans-serif;
+  /* Backward-compat aliases (legacy variable names used across the stylesheet) */
+  --serif: var(--font-heading);
+  --sans: var(--font-base);
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --lh-body: 1.65;
+  --lh-heading: 1.15;
+  --lh-arabic-body: 1.85;
+  --lh-arabic-heading: 1.35;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-caps: 0.16em;
 }
 * {
   box-sizing: border-box;
@@ -17,25 +42,38 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 130px;
+  font-family: var(--font-base);
 }
 body {
   margin: 0;
   background: var(--ink);
   color: var(--cream);
-  font-family: var(--sans);
+  font-family: var(--font-base);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
+/* Arabic: Tajawal renders via fallback (Chivo lacks Arabic glyphs); keep Chivo first so numbers stay in Chivo. */
 body[dir="rtl"] {
-  font-family: "Cairo", Arial, sans-serif;
+  font-family: var(--font-base);
+  line-height: var(--lh-arabic-body);
 }
 body[dir="rtl"] h1,
 body[dir="rtl"] h2,
-body[dir="rtl"] h3 {
-  font-family: "Cairo", Arial, sans-serif;
+body[dir="rtl"] h3,
+body[dir="rtl"] h4,
+body[dir="rtl"] h5,
+body[dir="rtl"] h6 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-arabic-heading);
+  letter-spacing: 0;
 }
+/* Other languages share the same system fallback stack; Chivo handles Latin. */
 body[data-lang="ru"] {
-  font-family: "Roboto", Arial, sans-serif;
+  font-family: var(--font-base);
 }
 a {
   color: inherit;
@@ -54,6 +92,41 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Base typography hierarchy */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-tight);
+}
+p {
+  line-height: var(--lh-body);
+}
+small,
+.small-note,
+.muted {
+  font-weight: var(--fw-regular);
+}
+/* Numbers, prices, and stats: Chivo with clear numeric rendering */
+.price,
+.stat-number,
+[class*="price"],
+[class*="amount"],
+.cart-item-price,
+.summary-total,
+.order-total,
+.item-price,
+.total-amount {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--fw-semibold);
 }
 .site-header {
   position: sticky;
@@ -82,7 +155,7 @@ img {
 .brand-name {
   display: block;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.16em;
   line-height: 1.25;
 }
@@ -90,6 +163,7 @@ img {
   display: block;
   color: var(--muted);
   font-size: 9px;
+  font-weight: var(--fw-medium);
   letter-spacing: 0.22em;
   margin-top: 4px;
 }
@@ -99,6 +173,8 @@ img {
   gap: clamp(20px, 3vw, 46px);
   color: #d5d0c4;
   font-size: 12px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
 }
 .main-nav a {
   transition: color 0.2s ease;
@@ -150,7 +226,7 @@ img {
   background: var(--copper);
   color: #171811;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .mobile-cart-shortcut {
   display: none;
@@ -206,7 +282,7 @@ img {
 .eyebrow {
   color: var(--gold);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.22em;
   line-height: 1.5;
   margin: 0 0 18px;
@@ -224,19 +300,20 @@ p {
   margin: 0;
   font-size: clamp(42px, 6vw, 82px);
   line-height: 1.05;
-  letter-spacing: -0.045em;
-  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-weight: var(--fw-bold);
 }
 h1 em,
 h2 em {
   color: var(--gold);
-  font-family: var(--serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-style: italic;
 }
 .hero h1 span {
   color: var(--gold);
-  font-family: var(--serif);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
   font-style: italic;
 }
 .hero-copy {
@@ -258,8 +335,9 @@ h2 em {
   gap: 12px;
   padding: 0 22px;
   border: 1px solid transparent;
+  font-family: var(--font-base);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.08em;
   transition:
     background 0.2s,
@@ -350,14 +428,14 @@ h2 em {
 .contact-cta h2 {
   margin: 0;
   font-size: clamp(34px, 4vw, 52px);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 .text-link {
   color: var(--gold);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   border-bottom: 1px solid rgba(214, 165, 111, 0.4);
   padding-bottom: 7px;
   white-space: nowrap;
@@ -413,8 +491,10 @@ h2 em {
 }
 .feature-title {
   margin-top: 7px;
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-size: 25px;
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
 }
 .feature-arrow {
   position: absolute;
@@ -453,8 +533,9 @@ h2 em {
   align-items: center;
   min-height: 70px;
   border-bottom: 1px solid rgba(23, 24, 17, 0.18);
-  font-family: var(--serif);
+  font-family: var(--font-heading);
   font-size: clamp(20px, 2.4vw, 27px);
+  font-weight: var(--fw-semibold);
   transition:
     padding 0.2s,
     color 0.2s;
@@ -465,12 +546,12 @@ h2 em {
 }
 .category-list b {
   color: #a45e35;
-  font: 16px var(--sans);
+  font: var(--fw-medium) 16px var(--font-base);
   text-align: right;
 }
 .category-icon {
   color: #997f65;
-  font: 10px var(--sans);
+  font: var(--fw-medium) 10px var(--font-base);
   letter-spacing: 0.12em;
 }
 .promo-section {
@@ -524,7 +605,7 @@ h2 em {
 }
 .why-grid h3 {
   margin: 25px 0 8px;
-  font: 22px var(--serif);
+  font: var(--fw-semibold) 22px/1.25 var(--font-heading);
 }
 .why-grid p {
   max-width: 290px;
@@ -554,7 +635,7 @@ h2 em {
   align-items: center;
   flex-wrap: wrap;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .contact-quick > a:not(.button) {
   white-space: nowrap;
@@ -737,7 +818,7 @@ h2 em {
 }
 .menu-category-heading h2 {
   margin: 0;
-  font: 32px var(--serif);
+  font: var(--fw-bold) 32px/1.2 var(--font-heading);
 }
 .menu-category-heading span {
   color: var(--muted);
@@ -786,7 +867,7 @@ h2 em {
   color: var(--ink);
   padding: 4px 8px;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.08em;
 }
 .product-body {
@@ -800,7 +881,7 @@ h2 em {
 }
 .product-title-row h3 {
   margin: 0;
-  font: 20px/1.2 var(--serif);
+  font: var(--fw-semibold) 20px/1.25 var(--font-heading);
 }
 .product-description {
   min-height: 38px;
@@ -843,7 +924,7 @@ h2 em {
 .product-price {
   color: var(--gold);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
 }
 .product-price.unlisted {
@@ -996,7 +1077,7 @@ h2 em {
 }
 .cart-row h3 {
   margin: 0 0 4px;
-  font: 18px var(--serif);
+  font: var(--fw-semibold) 18px/1.25 var(--font-heading);
 }
 .cart-row p {
   margin: 0;
@@ -1049,7 +1130,7 @@ h2 em {
 }
 .order-summary h2 {
   margin: 0 0 20px;
-  font: 24px var(--serif);
+  font: var(--fw-bold) 24px/1.2 var(--font-heading);
 }
 .summary-line {
   display: flex;
@@ -1065,7 +1146,7 @@ h2 em {
   padding-top: 16px;
   color: var(--cream);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .delivery-note {
   margin: 15px 0;
@@ -1081,7 +1162,7 @@ h2 em {
   border: 1px dashed var(--line);
 }
 .empty-state h2 {
-  font: 27px var(--serif);
+  font: var(--fw-bold) 27px/1.2 var(--font-heading);
 }
 .empty-state p {
   color: var(--muted);
@@ -1096,13 +1177,13 @@ h2 em {
 }
 .checkout-form h2 {
   margin: 0 0 6px;
-  font: 26px var(--serif);
+  font: var(--fw-bold) 26px/1.2 var(--font-heading);
 }
 .checkout-form label {
   margin-top: 8px;
   color: #d3cec2;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .checkout-form input,
 .checkout-form textarea,
@@ -1266,7 +1347,7 @@ h2 em {
   background: var(--cream);
   color: var(--ink);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
@@ -1615,7 +1696,7 @@ body[dir="rtl"] .hero-shade {
     background: var(--copper);
     color: var(--ink);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: var(--fw-semibold);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
   }
   .mobile-cart-count {
@@ -1645,6 +1726,20 @@ body[dir="rtl"] .hero-shade {
   body {
     padding-bottom: 60px;
   }
+}
+/* Arabic typography refinements — loaded last so they win over component rules */
+body[dir="rtl"] p,
+body[dir="rtl"] li,
+body[dir="rtl"] td,
+body[dir="rtl"] th,
+body[dir="rtl"] label,
+body[dir="rtl"] .product-description,
+body[dir="rtl"] .form-notice {
+  line-height: var(--lh-arabic-body);
+  letter-spacing: 0;
+}
+body[dir="rtl"] .eyebrow {
+  letter-spacing: 0.06em;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

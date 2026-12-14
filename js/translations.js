@@ -286,7 +286,7 @@ window.KRAFT_TRANSLATIONS = {
     contact_title: "Вкусный обед — всего в одном сообщении.",
     contact_us: "Связаться",
     footer_tagline: "БУРГЕРЫ · КУРИЦА · ГРИЛЬ",
-    copyright: "© Made by Mohammed Shadofa",
+    copyright: "© Made by Mohammed Shadofa ",
     menu_eyebrow: "МЕНЮ KRAFT",
     menu_heading: "Найдите <em>любимое.</em>",
     menu_intro: "Бургеры, курица, блюда на гриле и многое другое.",
